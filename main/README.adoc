@@ -1,0 +1,108 @@
+= FitBoard: Your Digital Workout Library
+:toc:
+
+== Startseite der Anwendung
+Dein Fitness-Abenteuer beginnt hier: http://devstud.imn.htwk-leipzig.de/dev5/
+
+== Architekturübersicht
+image::architecture.png[Architektur]
+*Abbildung 1: Gesamtarchitektur von FitBoard mit allen Frontend- und Backend-Komponenten*
+
+---
+
+== Komponentenübersicht
+
+|===
+| Komponente | Implementierung (GitLab) | Zweck | Deploy-Adresse | Tests (GitLab)
+
+| Frontend Application
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/frontend[Frontend Repo]
+| React-Anwendung mit Login, Signup, Dashboard, Workout, Community und Settings Pages; Routing und UI-Komponenten
+| link:http://devstud.imn.htwk-leipzig.de/dev5/[Frontend Application]
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/frontend/-/tree/main/src/tests[Tests]
+
+| Backend Application
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/backend[Backend Repo]
+| Express.js-Server (Port 3000) mit Proxy zu den Services, OAuth Callback, Error-Handler
+| link:http://devstud.imn.htwk-leipzig.de/dev5/api/[API Gateway]
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/backend/-/blob/main/tests/gateway.test.js[Tests]
+
+| auth-service
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/backend/-/tree/main/auth-service[auth-service Repo]
+| Zuständig für Registrierung, Login, JWT-Erstellung; Health-Endpoint
+| link:http://devstud.imn.htwk-leipzig.de/dev5/api/auth[Auth Service]
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/backend/-/blob/main/tests/auth.test.js[Tests]
+
+| profile-service
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/backend/-/tree/main/profile-service[profile-service Repo]
+| Verwalten von Benutzerprofilen; Health-Endpoint
+| link:http://devstud.imn.htwk-leipzig.de/dev5/api/profile[Profile Service]
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/backend/-/blob/main/tests/profile.test.js[Tests]
+
+| workouts-service
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/backend/-/tree/main/workouts-service[workouts-service Repo]
+| CRUD-Operationen für Workouts; Health-Endpoint
+| link:http://devstud.imn.htwk-leipzig.de/dev5/api/workouts[Workouts Service]
+| link:https://gitlab.dit.htwk-leipzig.de/web-engineering-2025-fitboard/backend/-/blob/main/tests/workouts.test.js[Tests]
+|===
+
+== Funktionalitäten (aus Projektbeschreibung)
+
+=== Kern-Funktionalitäten (MVP)
+
+[.block]
+* Benutzerverwaltung & Authentifizierung
+  - Sichere Anmeldung und Registrierung via E-Mail/Passwort oder OAuth (GitLab)
+  - Verwaltung der User-Session und Authentifizierungstoken
+  - Auth-Callback Handling für externe OAuth-Provider
+
+[.block]
+* Workout-Management
+  - Erstellung, Bearbeitung und Löschung von Workouts
+  - Sichtbarkeitseinstellungen (Private oder Community-Workouts)
+  - Individuell einstellbare Attribute wie Tags, Dauer, Intensität und Beschreibung
+  - Persistente Speicherung über das Backend in der Supabase-Datenbank
+
+[.block]
+* Frontend-Integration & API-Kommunikation
+  - Kommunikation mit Express-Gateway und den einzelnen Services (auth, profile, workouts)
+  - Token-basierte Authentifizierung bei API-Anfragen
+  - Fehler- und Status-Handling für API-Aufrufe
+
+=== Geplante Dashboard-Funktionalitäten / zukünftige Erweiterungen
+
+[.block]
+* Dashboard & Tracking
+  - Anzeige der wichtigsten Trainingsinformationen auf einem Dashboard
+  - Übersicht über persönliche Workouts (Recent Workouts)
+  - Anzeige von Zielen (Goals) und persönlichen Bestleistungen (Personal Records)
+  - Aktivitätsverfolgung, sowie strukturierte Darstellung von Daten
+
+NOTE: Diese Komponenten existieren bereits im Frontend, sind aber noch nicht funktional/in das Backend integriert.
+
+---
+
+== Projekt starten / Running FitBoard
+
+FitBoard kann entweder lokal auf dem eigenen Rechner oder auf dem devstud-Server gestartet werden. 
+Dazu steht ein Bash-Skript `start-all.sh` im Root-Verzeichnis zur Verfügung.
+
+=== Nutzung des Start-Skripts
+
+Das Skript erwartet einen optionalen Parameter `MODE`:
+
+* `server` → Start auf dem devstud-Server
+* kein Parameter / beliebiger anderer Wert → Lokaler Start
+
+[source,bash]
+----
+# Start auf dem devstud-Server
+./start-all.sh server
+# oder
+bash start-all.sh server
+
+# Lokaler Start
+./start-all.sh
+# oder
+bash start-all.sh
+----

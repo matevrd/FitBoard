@@ -1,0 +1,11 @@
+services:
+  profile-service:
+    build:
+      context: .
+      dockerfile: ./profile-service/Dockerfile
+    ports:
+      - "4002:4002"
+    volumes:
+      - ./shared:/app/shared
+      - ./profile-service/src:/app/profile-service/src
+      - ./.env:/app/.env

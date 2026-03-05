@@ -1,0 +1,35 @@
+= FitBoard: Frontend
+:toc:
+
+== Übersicht
+
+Das Frontend von FitBoard bringt deine Trainingswelt direkt auf den Bildschirm.  
+Es ermöglicht dir, Workouts zu erstellen, Fortschritte zu verfolgen, persönliche Statistiken einzusehen und mit der Community zu interagieren – alles in einer modernen, interaktiven Oberfläche.  
+Technologien wie React, Vite und Tailwind CSS sorgen für schnelle Ladezeiten, flüssige Animationen und ein ansprechendes Nutzererlebnis.
+
+Das Frontend kann unabhängig von den Backend-Services entweder lokal oder auf dem DevStud-Server ausgeführt werden.
+
+== Installation & Tests
+
+Im Root-Verzeichnis des Frontend-Repositories:
+
+[source,bash]
+----
+docker compose up --build
+----
+
+Dies baut die Docker-Container und startet die Anwendung.
+
+* **Lokaler Development-Modus (Vite):** http://localhost:5173/dev5/ +
+  Ideal für Entwicklung und Debugging, Änderungen werden sofort übernommen.
+
+* **Production-Modus (Server):** http://devstud.imn.htwk-leipzig.de/dev5/ +
+  Läuft auf dem DevStud-Server mit optimierter Performance.
+
+
+[source,bash]
+----
+npx vitest
+----
+
+Tests können lokal oder innerhalb des Docker-Containers ausgeführt werden und prüfen die Funktionalität einzelner Komponenten sowie die Interaktion mit Mock-Services.

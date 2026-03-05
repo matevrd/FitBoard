@@ -1,0 +1,70 @@
+= FitBoard: Backend
+:toc:
+
+== Übersicht
+
+Das Backend von **FitBoard** stellt die APIs für Authentifizierung, Profile, Workouts und die Kommunikation mit dem Frontend bereit.  
+Jeder Service läuft in einem eigenen Docker-Container, orchestriert über Docker Compose, und das **API-Gateway** bündelt die Requests.  
+
+Technologien wie **Node.js**, **Express** und **Supabase** sorgen für eine schnelle, sichere und skalierbare Datenverarbeitung.
+
+== Architektur & Services
+
+* **API-Gateway** – zentraler Einstiegspunkt auf Port 3000
+* **Auth-Service** – Authentifizierung & OAuth (Port 4001)
+* **Profile-Service** – Userprofile & Settings (Port 4002)
+* **Workouts-Service** – Workouts verwalten (Port 4003)
+
+Alle Services teilen den `shared`-Ordner für gemeinsame Module.
+
+== Installation & Tests
+
+Im Root-Verzeichnis stehen folgende Docker-Compose-Dateien bzw. Services zur Verfügung:
+
+[source,bash]
+----
+# Nur Auth-Service starten
+docker compose -f docker-compose_auth.yml up --build
+
+# Nur Profile-Service starten
+docker compose -f docker-compose_profile.yml up --build
+
+# Nur Workouts-Service starten
+docker compose -f docker-compose_workouts.yml up --build
+
+# Alle Services gemeinsam starten (API-Gateway + alle Services)
+docker compose -f docker-compose.yml up --build
+----
+
+* **Lokaler Start:** Services laufen auf `http://localhost` mit den Ports 4001–4003, API-Gateway auf 3000. + 
+  Ideal für Entwicklung, Debugging und Tests.  
+
+* **Production-Server:** Läuft auf dem DevStud-Server, optimiert für Performance.
+
+Backend-Tests können lokal oder innerhalb des Docker-Containers ausgeführt werden:
+
+[source,bash]
+----
+# Test aller Services mit Vitest
+npx vitest
+----
+
+== Health-Check
+
+Jeder Microservice von FitBoard stellt einen eigenen Health-Check Endpoint bereit, um den aktuellen Status zu überprüfen.  
+Dies ist besonders nützlich, wenn Services lokal einzeln oder zusammen gestartet werden, um sicherzustellen, dass sie korrekt laufen.
+
+[source,bash]
+----
+# Auth-Service prüfen
+curl http://localhost:4001/health
+
+# Profile-Service prüfen
+curl http://localhost:4002/health
+
+# Workouts-Service prüfen
+curl http://localhost:4003/health
+
+# API-Gateway prüfen
+curl http://localhost:3000/health
+----

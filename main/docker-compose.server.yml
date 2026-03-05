@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  builder:
+    image: node:22
+    working_dir: /app
+    volumes:
+      - ../frontend:/app
+      - /app/node_modules
+    command: sh -c "npm ci && npm run build"
+
+  web:
+    image: nginx:alpine
+    depends_on:
+      - builder
+    volumes:
+      - ../frontend/dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.10.5:8080:80"
+    restart: always
+
+  backend:
+    build: ../backend
+    ports:
+      - "127.0.10.5:8082:3000"
+    restart: always

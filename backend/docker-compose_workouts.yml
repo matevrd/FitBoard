@@ -1,0 +1,10 @@
+services:
+  workouts-service:
+    build:
+      context: .
+      dockerfile: ./workouts-service/Dockerfile
+    ports:
+      - "4003:4003"
+    volumes:
+      - ./shared:/app/shared
+      - ./workouts-service/src:/app/workouts-service/src

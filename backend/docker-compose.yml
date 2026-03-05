@@ -1,0 +1,65 @@
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - auth-service
+      - profile-service
+      - workouts-service
+    volumes:
+      - ./index.js:/app/index.js
+      - ./package.json:/app/package.json
+      - ./shared:/app/shared
+    env_file:
+      - ./.env
+    networks:
+      - app-network
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: ./auth-service/Dockerfile
+    expose:
+      - "4001"
+    volumes:
+      - ./shared:/app/shared
+      - ./auth-service/src:/app/auth-service/src
+    env_file:
+      - ./.env
+    networks:
+      - app-network
+
+  profile-service:
+    build:
+      context: .
+      dockerfile: ./profile-service/Dockerfile
+    expose:
+      - "4002"
+    volumes:
+      - ./shared:/app/shared
+      - ./profile-service/src:/app/profile-service/src
+    env_file:
+      - ./.env
+    networks:
+      - app-network
+
+  workouts-service:
+    build:
+      context: .
+      dockerfile: ./workouts-service/Dockerfile
+    expose:
+      - "4003"
+    volumes:
+      - ./shared:/app/shared
+      - ./workouts-service/src:/app/workouts-service/src
+    env_file:
+      - ./.env
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
